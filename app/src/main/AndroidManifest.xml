@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <queries>
+        <package android:name="com.google.android.youtube"/>
+        <package android:name="com.spotify.music"/>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <application android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:label="Tapwing" android:icon="@drawable/wing" android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".Practice" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Voice" android:exported="false" android:excludeFromRecents="true"
+            android:taskAffinity="dev.tapwing.speech" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:name=".Listening" android:exported="false" android:foregroundServiceType="microphone" android:stopWithTask="true"/>
+        <service android:name=".WingService" android:exported="true" android:label="Tapwing"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/wing_service"/>
+        </service>
+    </application>
+</manifest>

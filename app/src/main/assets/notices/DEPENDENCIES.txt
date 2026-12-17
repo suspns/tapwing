@@ -1,0 +1,9 @@
+The Gradle Wrapper (8.9) is from the Gradle project, licensed under Apache 2.0.
+https://github.com/gradle/gradle/tree/v8.9.0/gradle/wrapper
+
+Offline voice uses Vosk Android 0.3.47 and vosk-model-small-en-us-0.15
+by Alpha Cephei under the Apache License 2.0. JNA 5.13.0 is used under Apache 2.0.
+The original model archive is included as app/src/main/assets/speech.zip.
+https://alphacephei.com/vosk/models
+https://github.com/alphacep/vosk-api
+https://github.com/java-native-access/jna

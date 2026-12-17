@@ -1,0 +1,10 @@
+.gradle/
+.idea/
+*.iml
+build/
+out/
+local.properties
+*.jks
+*.keystore
+*.apk
+/app/src/main/assets/speech.zip

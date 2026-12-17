@@ -1,0 +1,12 @@
+<resources>
+    <string name="description">Tapwing reads visible controls for your commands. App launches, scrolling and media selection can run automatically. Manual taps and typing require review. Stop the session in Tapwing.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#5435CE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">#F7F7FC</item>
+        <item name="android:statusBarColor">#F7F7FC</item>
+        <item name="android:windowBackground">#F7F7FC</item>
+    </style>
+</resources>

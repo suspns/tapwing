@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'dev.tapwing'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.tapwing'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    packaging { jniLibs { useLegacyPackaging = true } }
+}
+dependencies {
+    implementation 'com.alphacephei:vosk-android:0.3.47@aar'
+    implementation 'net.java.dev.jna:jna:5.13.0@aar'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0' }
+
+// Reassemble the offline Vosk archive from Git before merging app assets.
+def speech = file('src/main/assets/speech.zip')
+def parts = ['00','01'].collect { rootProject.file("models/speech.zip.part${it}") }
+def restoreSpeech = tasks.register('restoreSpeech') {
+    inputs.files(parts)
+    outputs.file(speech)
+    doLast {
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        def tmp = new File(speech.parentFile, 'speech.zip.tmp')
+        try {
+            tmp.withOutputStream { out ->
+                def checked = new java.security.DigestOutputStream(out, digest)
+                parts.each { part -> part.withInputStream { input -> checked << input } }
+                checked.flush()
+            }
+            if (digest.digest().encodeHex().toString() != '30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498') {
+                throw new GradleException('Invalid speech model checksum')
+            }
+            java.nio.file.Files.move(tmp.toPath(), speech.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            tmp.delete()
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn restoreSpeech }
